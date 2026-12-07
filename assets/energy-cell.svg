@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="cellGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#00f3ff"/>
+      <stop offset="100%" stop-color="#0066ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="24" cy="24" r="21" fill="url(#cellGlow)" opacity="0.55"/>
+  <!-- Capsule Body -->
+  <rect x="14" y="8" width="20" height="32" rx="5" fill="#0d1c2e" stroke="#00f3ff" stroke-width="2"/>
+  <rect x="18" y="4" width="12" height="5" rx="1.5" fill="#4adfff"/>
+  <rect x="18" y="39" width="12" height="5" rx="1.5" fill="#4adfff"/>
+  <!-- Plasma Core -->
+  <rect x="17" y="13" width="14" height="22" rx="3" fill="#00f3ff" opacity="0.85"/>
+  <polygon points="26,14 20,25 24,25 22,34 29,22 25,22" fill="#ffffff"/>
+</svg>

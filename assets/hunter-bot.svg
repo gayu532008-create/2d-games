@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="hunterCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#ff2a5f"/>
+      <stop offset="100%" stop-color="#ff0033" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hunterArmor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#481828"/>
+      <stop offset="100%" stop-color="#19080f"/>
+    </linearGradient>
+  </defs>
+  <!-- Forward Attack Claws / Blades -->
+  <path d="M 38 12 L 58 20 L 46 25 Z" fill="#ff2a5f" stroke="#ff99b3" stroke-width="1.2"/>
+  <path d="M 38 52 L 58 44 L 46 39 Z" fill="#ff2a5f" stroke="#ff99b3" stroke-width="1.2"/>
+  <!-- Side Spikes -->
+  <polygon points="18,10 30,14 22,22" fill="#2e101c" stroke="#b829ff" stroke-width="1.4"/>
+  <polygon points="18,54 30,50 22,42" fill="#2e101c" stroke="#b829ff" stroke-width="1.4"/>
+  <!-- Heavy Chassis -->
+  <polygon points="10,22 26,14 48,22 48,42 26,50 10,42" fill="url(#hunterArmor)" stroke="#ff2a5f" stroke-width="2.2"/>
+  <!-- Visor Slit -->
+  <polygon points="34,23 47,27 47,37 34,41" fill="#13050a" stroke="#ff2a5f" stroke-width="1.2"/>
+  <rect x="39" y="26" width="6" height="12" rx="2" fill="#ff2a5f"/>
+  <!-- Pulsing Core -->
+  <circle cx="24" cy="32" r="9" fill="url(#hunterCore)"/>
+  <circle cx="24" cy="32" r="3.5" fill="#ffffff"/>
+</svg>

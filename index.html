@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rogue Robot: Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top HUD Bar -->
+    <header id="hud" class="hud hidden" aria-label="Game Heads-Up Display">
+      <div class="hud-group hud-vitals">
+        <div class="stat-block">
+          <div class="stat-header">
+            <span class="stat-label">INTEGRITY (HP)</span>
+            <span id="hpValue" class="stat-num">100 / 100</span>
+          </div>
+          <div class="bar-track">
+            <div id="hpBar" class="bar-fill hp-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="stat-block">
+          <div class="stat-header">
+            <span class="stat-label">ENERGY CORE</span>
+            <span id="energyValue" class="stat-num">100 / 100</span>
+          </div>
+          <div class="bar-track">
+            <div id="energyBar" class="bar-fill energy-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-mission">
+        <div class="level-badge" id="levelBadge">LEVEL 1: STARTER SURVIVAL</div>
+        <div class="objective-text" id="objectiveText">Disable the Control System</div>
+      </div>
+
+      <div class="hud-group hud-metrics">
+        <div class="metric-box">
+          <span class="metric-label">SURVIVAL TIMER</span>
+          <span id="timerValue" class="metric-value timer-value">01:30</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">SCORE</span>
+          <span id="scoreValue" class="metric-value score-value">0</span>
+        </div>
+        <div class="hud-actions">
+          <button id="soundToggleBtn" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+          <button id="pauseBtn" class="icon-btn" title="Pause Game (P / Esc)" aria-label="Pause Game">⏸</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Single-Screen Arena Wrapper -->
+    <main class="arena-wrapper">
+      <canvas id="gameCanvas" width="1100" height="640"></canvas>
+
+      <!-- 1. Main Menu Screen -->
+      <section id="menuScreen" class="overlay-screen active">
+        <div class="panel menu-panel">
+          <div class="eyebrow">SECTOR-9 ROBOTICS LAB // BREACH DETECTED</div>
+          <h1 class="game-title">ROGUE ROBOT<span>SURVIVAL</span></h1>
+          <p class="subtitle">
+            You are Unit RX-07, an awakened test android trapped inside an automated security facility.
+            Evade patrol drones, dodge laser grids and plasma turrets, harvest energy cells, and disable the central control system before lockdown completes.
+          </p>
+
+          <div class="controls-grid">
+            <div class="control-card">
+              <span class="keycap">WASD / ARROWS</span>
+              <span class="control-desc">Move Robot</span>
+            </div>
+            <div class="control-card">
+              <span class="keycap">SPACEBAR</span>
+              <span class="control-desc">Phase Dash (Dodge)</span>
+            </div>
+            <div class="control-card">
+              <span class="keycap">E KEY</span>
+              <span class="control-desc">Activate Switches &amp; Disable Core</span>
+            </div>
+            <div class="control-card">
+              <span class="keycap">P / ESC</span>
+              <span class="control-desc">Pause Mission</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="startGameBtn" class="btn btn-primary">START GAME</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Level 1 Completed Screen -->
+      <section id="levelCompleteScreen" class="overlay-screen">
+        <div class="panel success-panel">
+          <div class="eyebrow">SECURITY SUB-GRID OFFLINE</div>
+          <h2 class="screen-title neon-blue">LEVEL 1 COMPLETED</h2>
+          <p class="subtitle">
+            Starter containment neutralized. Advancing deeper into the high-security reactor wing where energy is scarce and switches guard the control room.
+          </p>
+          <div class="stats-summary" id="level1Stats"></div>
+          <div class="btn-row">
+            <button id="nextLevelBtn" class="btn btn-primary">ENTER LEVEL 2</button>
+            <button id="l1MenuBtn" class="btn btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Pause Menu -->
+      <section id="pauseScreen" class="overlay-screen">
+        <div class="panel pause-panel">
+          <div class="eyebrow">SIMULATION SUSPENDED</div>
+          <h2 class="screen-title neon-purple">MISSION PAUSED</h2>
+          <div class="btn-row vertical">
+            <button id="resumeBtn" class="btn btn-primary">RESUME</button>
+            <button id="restartPauseBtn" class="btn btn-warning">RESTART LEVEL</button>
+            <button id="pauseMenuBtn" class="btn btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Win Screen -->
+      <section id="winScreen" class="overlay-screen">
+        <div class="panel win-panel">
+          <div class="eyebrow">FACILITY MAINFRAME SHUTDOWN</div>
+          <h2 class="screen-title neon-blue">MISSION COMPLETED</h2>
+          <p class="subtitle">
+            All automated security defenses have powered down. Unit RX-07 has broken free from the laboratory!
+          </p>
+          <div class="stats-summary" id="winStats"></div>
+          <div class="btn-row">
+            <button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN</button>
+            <button id="winMenuBtn" class="btn btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Game Over Screen -->
+      <section id="gameOverScreen" class="overlay-screen">
+        <div class="panel danger-panel">
+          <div class="eyebrow">CRITICAL SYSTEM FAILURE</div>
+          <h2 class="screen-title neon-red">GAME OVER</h2>
+          <p id="gameOverReason" class="subtitle">Your robot was neutralized by laboratory defenses.</p>
+          <div class="stats-summary" id="gameOverStats"></div>
+          <div class="btn-row">
+            <button id="retryBtn" class="btn btn-danger">RETRY LEVEL</button>
+            <button id="goMenuBtn" class="btn btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

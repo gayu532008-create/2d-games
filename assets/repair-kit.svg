@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <radialGradient id="repairGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#b829ff"/>
+      <stop offset="100%" stop-color="#6a00ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="24" cy="24" r="20" fill="url(#repairGlow)" opacity="0.5"/>
+  <rect x="10" y="10" width="28" height="28" rx="7" fill="#1d112b" stroke="#d470ff" stroke-width="2"/>
+  <!-- Nano Cross -->
+  <rect x="21" y="15" width="6" height="18" rx="1.5" fill="#00ffaa"/>
+  <rect x="15" y="21" width="18" height="6" rx="1.5" fill="#00ffaa"/>
+</svg>
